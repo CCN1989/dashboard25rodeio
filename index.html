@@ -92,7 +92,8 @@
       <div class="kpi-card"><b>Total Inscrições</b><div id="kpi_total" class="kpi-val">0</div></div>
       <div class="kpi-card"><b>Qtd Entidades</b><div id="kpi_ent" class="kpi-val">0</div></div>
       <div class="kpi-card"><b>Confirmados</b><div id="kpi_conf" class="kpi-val" style="color: green;">0</div></div>
-      <div class="kpi-card"><b>Em Espera</b><div id="kpi_esp" class="kpi-val" style="color: #8B0000;">0</div></div>
+      <div class="kpi-card"><b>Espera</b><div id="kpi_esp" class="kpi-val" style="color: #8B0000;">0</div></div>
+      <div class="kpi-card"><b>Suplente</b><div id="kpi_sup" class="kpi-val" style="color: #8B0000;">0</div></div>
     </div>
 
     <div class="charts-grid">
@@ -191,13 +192,14 @@
       document.getElementById('kpi_ent').innerText = [...new Set(filtrados.map(d => d.entidade))].length;
       document.getElementById('kpi_conf').innerText = filtrados.filter(d => d.status.includes("CONFIRMA")).length;
       document.getElementById('kpi_esp').innerText = filtrados.filter(d => d.status.includes("ESPERA")).length;
-
+      document.getElementById('kpi_sup').innerText = filtrados.filter(d => d.status.includes("SUPLENTE")).length;
+      
       desenharColuna(filtrados, 'DECLAMACAO', 'Declamação', 'g_declamacao');
       desenharColuna(filtrados, 'VOCAL', 'Interprete Vocal', 'g_vocal');
       desenharColuna(filtrados, 'CHULA', 'Chula', 'g_chula');
       desenharColuna(filtrados, 'TRADICIONAL', 'Danças Tradicionais par', 'g_tradicional');
       desenharColuna(filtrados, 'SALAO', 'Danças Gauchas de Salão', 'g_salao');
-      desenharColuna(filtrados, 'PIX', 'Grupo de Danças (Aba PIX)', 'g_grupo');
+      desenharColuna(filtrados, 'PIX', 'Grupo de Danças', 'g_grupo');
     }
 
     function desenharColuna(dados, aba, titulo, idDiv) {
